@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel Cabezas</title>
+<meta name="claude:search" content="Personal academic homepage of Manuel Cabezas, associate professor of mathematics at Pontificia Universidad Catolica de Chile, working in probability theory. It lists research lines, work in progress, a full publication list with journal (DOI) and arXiv links, an academic timeline, a CV in PDF to download, photographs from public talks and contact details, with a Spanish and English switch. Light design with serif headings, near-black text and a bright accent colour per section, and a live animation of a random walk on a critical tree. Also known as a researcher website, faculty page or academic CV page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: light paper, near-black text, and one bright colour per section carried by the rhombus, the headings' details and the cards. */
+:root{
+  color-scheme: light;
+  --bg:#F7F8FB;          /* paper */
+  --surface:#FFFFFF;     /* cards */
+  --surface-2:#EFF3FC;   /* tinted panels */
+  --ink:#161A23;         /* body text, 15:1 on paper */
+  --ink-2:#4A5264;
+  --ink-3:#737C8D;
+  --line:#DCE2ED;
+  --azure:#1B4FD6;       /* research, links */
+  --azure-soft:#E7EDFF;
+  --tangerine:#D9480F;   /* talks, walker */
+  --leaf:#15764B;        /* publications */
+  --berry:#B31B68;       /* positions */
+  --sun:#B07500;         /* small accents on paper */
+  --canvas-bg:#ECF1FF;
+  --canvas-line:#AEC0EE;
+  --walk-rgb:27,79,214;
+  --walker-rgb:217,72,15;
+  --font-display:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gutter:clamp(16px,4vw,44px);
+  --maxw:1120px;
+  --nav-h:58px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+:root[data-lang="es"] .en{display:none}
+:root[data-lang="en"] .es{display:none}
+a{color:var(--azure);text-decoration-color:rgba(27,79,214,.35);text-underline-offset:3px}
+a:hover{color:var(--tangerine);text-decoration-color:var(--tangerine)}
+:focus-visible{outline:2px solid var(--tangerine);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--font-display);font-weight:420;text-wrap:balance;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;height:var(--nav-h);
+  background:rgba(247,248,251,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.brand{font-family:var(--font-display);font-style:italic;font-size:19px;letter-spacing:.01em;
+  color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand:hover{color:var(--azure)}
+.nav nav{margin-left:auto;display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-size:15px;white-space:nowrap}
+.nav nav a:hover{color:var(--azure)}
+.lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none;background:var(--surface)}
+.lang button{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;
+  background:none;border:0;color:var(--ink-3);padding:4px 9px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--azure-soft);color:var(--azure)}
+
+/* opener */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(32px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.eyebrow .mark{color:var(--sun)}
+h1{font-size:clamp(44px,7vw,78px);line-height:1.03;letter-spacing:-.015em;margin:14px 0 0}
+h1 em{font-style:italic;color:var(--azure)}
+.lead{color:var(--ink-2);font-size:clamp(17px,1.5vw,19px);max-width:56ch;margin:20px 0 0}
+.facts{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;
+  border-top:1px solid var(--line);padding-top:20px}
+.facts dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.facts dd{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:15px;
+  background:var(--azure);border:1px solid var(--azure);color:#fff;
+  padding:10px 18px;border-radius:999px}
+.btn:hover{background:#1540B4;border-color:#1540B4;color:#fff}
+.btn .fmt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:rgba(255,255,255,.75)}
+
+/* tree panel */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(22,26,35,.04),0 8px 24px rgba(22,26,35,.05)}
+.panel canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;background:var(--canvas-bg);cursor:crosshair}
+.panel .bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.panel .cap{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);flex:1;min-width:150px}
+.panel button{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  background:var(--azure-soft);border:1px solid var(--line);color:var(--azure);
+  padding:6px 11px;border-radius:999px;cursor:pointer}
+.panel button:hover{border-color:var(--azure);background:#DAE4FF}
+
+/* sections */
+section{padding:clamp(48px,6vw,86px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:12px 0 0;letter-spacing:-.01em}
+.intro{color:var(--ink-2);max-width:64ch;margin:16px 0 0}
+#investigacion .mark{color:var(--azure)}
+#charlas .mark{color:var(--tangerine)}
+#publicaciones .mark{color:var(--leaf)}
+#trayectoria .mark{color:var(--berry)}
+.cards{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent,var(--azure));
+  border-radius:14px;padding:22px 22px 24px;
+  box-shadow:0 1px 2px rgba(22,26,35,.04)}
+.card:nth-child(1){--accent:var(--azure)}
+.card:nth-child(2){--accent:var(--tangerine)}
+.card:nth-child(3){--accent:var(--leaf)}
+.card:nth-child(4){--accent:var(--berry)}
+.card h3{font-size:22px;line-height:1.2}
+.card p{color:var(--ink-2);font-size:15.5px;margin:10px 0 0}
+.card .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:9px}
+
+/* work in progress */
+.wip{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:2px}
+.wip li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;
+  padding:18px 0;border-top:1px solid var(--line)}
+.wip .state{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tangerine);padding-top:5px}
+.wip h3{font-size:19.5px;line-height:1.3}
+.wip p{color:var(--ink-2);font-size:15px;margin:7px 0 0}
+.meta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.meta a{color:var(--azure);white-space:nowrap}
+
+/* gallery */
+.gallery{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery figure{margin:0;aspect-ratio:4/5;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:var(--surface-2)}
+.gallery figure.wide{grid-column:1/-1;aspect-ratio:2.4/1}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.credit{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);margin:14px 0 0}
+
+/* publications */
+.group{margin-top:40px}
+.group > h3{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--leaf);font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ol.pubs{list-style:none;margin:0;padding:0}
+ol.pubs li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+ol.pubs .yr{font-family:var(--font-mono);font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-top:2px}
+ol.pubs .ref{font-size:15.5px;color:var(--ink-2)}
+ol.pubs .ref .t{color:var(--ink);font-family:var(--font-display);font-size:18px;display:block;margin-bottom:3px}
+ol.pubs .ref b{color:var(--ink);font-weight:600}
+ol.pubs .ref i{font-style:italic}
+ol.pubs .ref a{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+
+/* timeline + contact */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+ol.cvlist{list-style:none;margin:0;padding:0}
+ol.cvlist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+ol.cvlist .yr{font-family:var(--font-mono);font-size:12.5px;color:var(--berry);font-variant-numeric:tabular-nums;padding-top:3px}
+ol.cvlist .role{color:var(--ink);font-size:16.5px}
+ol.cvlist .where{color:var(--ink-2);font-size:15px}
+ol.cvlist .who{color:var(--ink-3);font-size:14px;margin-top:3px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;
+  box-shadow:0 1px 2px rgba(22,26,35,.04),0 8px 24px rgba(22,26,35,.05)}
+.contact dl{margin:0;display:grid;gap:16px}
+.contact dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.contact dd{margin:4px 0 0;font-size:15.5px;color:var(--ink)}
+.contact .addr{color:var(--ink-2);font-size:15px;line-height:1.5}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-3);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:700px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery figure.wide{aspect-ratio:16/9}
+}
+@media (max-width:430px){
+  .gallery{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .nav nav{gap:16px}
+}
+@media (max-width:560px){
+  .nav nav a{font-size:14px}
+  .wip li,ol.pubs li,ol.cvlist li{grid-template-columns:1fr;gap:6px}
+  .wip .state,ol.pubs .yr,ol.cvlist .yr{padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Manuel Cabezas</a>
+    <nav aria-label="Secciones">
+      <a href="#investigacion"><span class="es">Investigación</span><span class="en">Research</span></a>
+      <a href="#charlas"><span class="es">Charlas</span><span class="en">Talks</span></a>
+      <a href="#publicaciones"><span class="es">Publicaciones</span><span class="en">Publications</span></a>
+      <a href="#trayectoria"><span class="es">Trayectoria</span><span class="en">Positions</span></a>
+      <a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-es" aria-pressed="true">ES</button>
+      <button type="button" id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="mark">&#9670;</span>
+        <span class="es">Profesor asociado &middot; Facultad de Matemáticas UC</span>
+        <span class="en">Associate professor &middot; Faculty of Mathematics, UC Chile</span></p>
+      <h1>Manuel <em>Cabezas</em></h1>
+      <p class="lead es">Trabajo en teoría de probabilidades. Me interesan las caminatas aleatorias en medios aleatorios, los árboles reticulares críticos y la percolación en dimensión alta: qué forma toma un objeto crítico a gran escala y cómo se mueve un paseante sobre él.</p>
+      <p class="lead en">I work in probability theory. My interests are random walks in random media, critical lattice trees and high-dimensional percolation: the large-scale shape of a critical object, and how a walker moves on it.</p>
+      <div class="actions">
+        <a class="btn" href="cv.pdf" target="_blank" rel="noopener"><span class="es">Descargar CV</span><span class="en">Download CV</span> <span class="fmt">PDF</span></a>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt><span class="es">Afiliación</span><span class="en">Affiliation</span></dt>
+          <dd>Pontificia Universidad Católica de Chile</dd>
+        </div>
+        <div>
+          <dt><span class="es">Área</span><span class="en">Area</span></dt>
+          <dd><span class="es">Teoría de probabilidades</span><span class="en">Probability theory</span></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:mncabeza@mat.uc.cl">mncabeza@mat.uc.cl</a></dd>
+        </div>
+        <div>
+          <dt>arXiv</dt>
+          <dd><a href="https://arxiv.org/a/cabezas_m_1">arxiv.org/a/cabezas_m_1</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="panel" style="margin:0">
+      <canvas id="tree" width="640" height="640" aria-label="Animación: una caminata aleatoria recorre un árbol crítico."></canvas>
+      <div class="bar">
+        <span class="cap"><span class="es">Caminata aleatoria sobre un árbol crítico</span><span class="en">Random walk on a critical tree</span></span>
+        <button type="button" id="regrow"><span class="es">Regenerar</span><span class="en">Regrow</span></button>
+        <button type="button" id="pause"><span class="es">Pausar</span><span class="en">Pause</span></button>
+      </div>
+    </figure>
+  </div>
+</div>
+
+<section id="investigacion">
+  <div class="wrap">
+    <p class="eyebrow"><span class="mark">&#9670;</span>
+      <span class="es">Investigación</span><span class="en">Research</span></p>
+    <h2><span class="es">Qué estudio</span><span class="en">What I study</span></h2>
+    <p class="intro es">Un modelo probabilista crítico, visto de lejos, converge a un objeto límite con su propia geometría. Mi trabajo describe esos límites y el comportamiento de caminatas aleatorias sobre ellos, casi siempre en dimensión alta, donde el objeto crítico se vuelve un árbol.</p>
+    <p class="intro en">Seen from afar, a critical probabilistic model converges to a limiting object with a geometry of its own. My work describes those limits and the behaviour of random walks on them, mostly in high dimensions, where the critical object becomes a tree.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3><span class="tag"><span class="es">Línea 01</span><span class="en">Line 01</span></span>
+          <span class="es">Caminatas en medios aleatorios</span><span class="en">Walks in random media</span></h3>
+        <p class="es">Difusión anómala, atrapamiento y límites de escala de caminatas que se mueven sobre un entorno que también es aleatorio.</p>
+        <p class="en">Anomalous diffusion, trapping and scaling limits for walks moving on an environment that is itself random.</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag"><span class="es">Línea 02</span><span class="en">Line 02</span></span>
+          <span class="es">Árboles reticulares y percolación</span><span class="en">Lattice trees and percolation</span></h3>
+        <p class="es">Árboles reticulares críticos, clúster incipiente infinito y asintóticas de un brazo en dimensión alta.</p>
+        <p class="en">Critical lattice trees, the incipient infinite cluster and one-arm asymptotics in high dimensions.</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag"><span class="es">Línea 03</span><span class="en">Line 03</span></span>
+          <span class="es">Modelos de trampas y envejecimiento</span><span class="en">Trap models and aging</span></h3>
+        <p class="es">Modelo de trampas de Bouchaud, difusión FIN y la clasificación de caminatas atrapadas aleatoriamente.</p>
+        <p class="en">The Bouchaud trap model, the FIN diffusion and the classification of randomly trapped random walks.</p>
+      </div>
+      <div class="card">
+        <h3><span class="tag"><span class="es">Línea 04</span><span class="en">Line 04</span></span>
+          <span class="es">Sistemas fuera del equilibrio</span><span class="en">Out-of-equilibrium systems</span></h3>
+        <p class="es">Caminatas aleatorias activadas, sistemas de aniquilación con difusión y partículas brownianas con drift dependiente del rango.</p>
+        <p class="en">Activated random walks, diffusion-limited annihilating systems and Brownian particles with rank-dependent drifts.</p>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:clamp(40px,5vw,64px)"><span class="mark">&#9670;</span>
+      <span class="es">En curso</span><span class="en">In progress</span></p>
+    <h2><span class="es">Trabajos recientes</span><span class="en">Current work</span></h2>
+    <ul class="wip">
+      <li>
+        <span class="state"><span class="es">Enviado</span><span class="en">Submitted</span></span>
+        <div>
+          <h3>Scaling limits of random walks on critical percolation clusters</h3>
+          <p class="es">Con David Croydon y Alexander Fribergh. Bajo dos hipótesis que se saben válidas en dimensión alta, la caminata aleatoria simple sobre un clúster crítico grande converge al movimiento browniano sobre un árbol espacial browniano. En tiempo continuo también convergen los tiempos locales, de cubrimiento, de mezcla y los núcleos de calor.</p>
+          <p class="en">With David Croydon and Alexander Fribergh. Under two assumptions known to hold in high dimensions, simple random walk on a large critical cluster converges to Brownian motion on a Brownian spatial tree. In continuous time, local times, cover times, mixing times and heat kernels converge as well.</p>
+          <p class="meta"><span class="es">Diciembre de 2026</span><span class="en">December 2026</span> &middot; <a href="https://arxiv.org/abs/2612.14042">arXiv:2612.14042</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="state"><span class="es">Aceptado</span><span class="en">Accepted</span></span>
+        <div>
+          <h3>Scaling limit for the random walk on critical lattice trees</h3>
+          <p class="es">Con Gérard Ben Arous y Alexander Fribergh. El límite de escala de la caminata aleatoria sobre un árbol reticular crítico en dimensión alta.</p>
+          <p class="en">With Gérard Ben Arous and Alexander Fribergh. The scaling limit of the random walk on a high-dimensional critical lattice tree.</p>
+          <p class="meta">Ann. Probab. (2026) &middot; <a href="https://arxiv.org/abs/2503.22538">arXiv:2503.22538</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="state"><span class="es">Aceptado</span><span class="en">Accepted</span></span>
+        <div>
+          <h3>Random skeletons in high-dimensional lattice trees</h3>
+          <p class="es">Con Alexander Fribergh, Mark Holmes y Edwin Perkins. La estructura de esqueleto que sostiene a un árbol reticular crítico.</p>
+          <p class="en">With Alexander Fribergh, Mark Holmes and Edwin Perkins. The skeleton structure that supports a critical lattice tree.</p>
+          <p class="meta">Electron. J. Probab., <span class="es">aceptado</span><span class="en">accepted</span> &middot; <a href="https://arxiv.org/abs/2503.19230">arXiv:2503.19230</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="state"><span class="es">Enviado</span><span class="en">Submitted</span></span>
+        <div>
+          <h3>Bi-infinite incipient infinite cluster in high dimensions</h3>
+          <p class="es">Con Alexander Fribergh, Markus Heydenreich y Antal Járai. Una versión bi-infinita del clúster incipiente infinito.</p>
+          <p class="en">With Alexander Fribergh, Markus Heydenreich and Antal Járai. A bi-infinite version of the incipient infinite cluster.</p>
+          <p class="meta">2025 &middot; <a href="https://arxiv.org/abs/2506.06559">arXiv:2506.06559</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="state"><span class="es">Enviado</span><span class="en">Submitted</span></span>
+        <div>
+          <h3>Range convergence and sharp one-arm asymptotics for the critical percolation cluster in high dimensions</h3>
+          <p class="es">Con David Croydon, Alexander Fribergh y Naotaka Kawamoto. Convergencia del rango y asintóticas finas de un brazo para el clúster crítico.</p>
+          <p class="en">With David Croydon, Alexander Fribergh and Naotaka Kawamoto. Range convergence and sharp one-arm asymptotics for the critical cluster.</p>
+          <p class="meta">2026 &middot; <a href="https://arxiv.org/abs/2607.24561">arXiv:2607.24561</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="charlas">
+  <div class="wrap">
+    <p class="eyebrow"><span class="mark">&#9670;</span>
+      <span class="es">Divulgación</span><span class="en">Outreach</span></p>
+    <h2><span class="es">Charlas</span><span class="en">Talks</span></h2>
+    <p class="intro es">Hablo de azar y probabilidad fuera de la sala de clases: charlas para estudiantes y para público general.</p>
+    <p class="intro en">I talk about randomness and probability outside the classroom: lectures for students and for general audiences.</p>
+    <div class="gallery">
+      <figure class="wide"><img src="fotos/charla-auditorio.jpg" alt="Manuel Cabezas hablando con micrófono sobre el escenario de un auditorio lleno." decoding="async" loading="lazy"></figure>
+      <figure><img src="fotos/charla-pantalla.jpg" alt="Manuel Cabezas hablando frente a una diapositiva proyectada." decoding="async" loading="lazy"></figure>
+      <figure><img src="fotos/charla-retrato.jpg" alt="Manuel Cabezas de pie en el escenario, micrófono en mano." decoding="async" loading="lazy"></figure>
+      <figure><img src="fotos/charla-gesto.jpg" alt="Manuel Cabezas gesticulando mientras explica una idea." decoding="async" loading="lazy"></figure>
+      <figure class="wide"><img src="fotos/charla-publico.jpg" alt="Vista desde el escenario: el público llena las butacas del auditorio." decoding="async" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="publicaciones">
+  <div class="wrap">
+    <p class="eyebrow"><span class="mark">&#9670;</span>
+      <span class="es">Publicaciones</span><span class="en">Publications</span></p>
+    <h2><span class="es">Lista completa</span><span class="en">Full list</span></h2>
+    <p class="intro es">Cada artículo publicado enlaza a la revista por su DOI; los preprints están en <a href="https://arxiv.org/a/cabezas_m_1">arXiv</a>.</p>
+    <p class="intro en">Each published article links to the journal through its DOI; preprints are on <a href="https://arxiv.org/a/cabezas_m_1">arXiv</a>.</p>
+
+    <div class="group">
+      <h3><span class="es">Artículos publicados</span><span class="en">Published journal articles</span></h3>
+      <ol class="pubs">
+        <li><span class="yr">2024</span><span class="ref"><span class="t">Backbone scaling limits for random walks on random critical trees</span>
+          Ben Arous, G., <b>Cabezas, M.</b> &amp; Fribergh, A. <i>Ann. Inst. Henri Poincaré Probab. Stat.</i> 60(3), 1814&ndash;1848. <a href="https://doi.org/10.1214/23-aihp1394">doi:10.1214/23-aihp1394</a> &middot; <a href="https://arxiv.org/abs/1705.05883">arXiv:1705.05883</a></span></li>
+        <li><span class="yr">2023</span><span class="ref"><span class="t">Historical lattice trees</span>
+          <b>Cabezas, M.</b>, Fribergh, A., Holmes, M. &amp; Perkins, E. <i>Comm. Math. Phys.</i> 401, 435&ndash;493. <a href="https://doi.org/10.1007/s00220-023-04641-9">doi:10.1007/s00220-023-04641-9</a></span></li>
+        <li><span class="yr">2019</span><span class="ref"><span class="t">Brownian particles with rank-dependent drifts: out-of-equilibrium behavior</span>
+          <b>Cabezas, M.</b>, Dembo, A., Sarantsev, A. &amp; Sidoravicius, V. <i>Comm. Pure Appl. Math.</i> 72(7), 1424&ndash;1458. <a href="https://doi.org/10.1002/cpa.21825">doi:10.1002/cpa.21825</a> &middot; <a href="https://arxiv.org/abs/1708.01918">arXiv:1708.01918</a></span></li>
+        <li><span class="yr">2019</span><span class="ref"><span class="t">Scaling limit for the ant in a simple high-dimensional labyrinth</span>
+          Ben Arous, G., <b>Cabezas, M.</b> &amp; Fribergh, A. <i>Probab. Theory Relat. Fields</i> 174(1), 553&ndash;646. <a href="https://doi.org/10.1007/s00440-018-0876-3">doi:10.1007/s00440-018-0876-3</a></span></li>
+        <li><span class="yr">2019</span><span class="ref"><span class="t">Scaling limit for the ant in high-dimensional labyrinths</span>
+          Ben Arous, G., <b>Cabezas, M.</b> &amp; Fribergh, A. <i>Comm. Pure Appl. Math.</i> 72(4), 669&ndash;763. <a href="https://doi.org/10.1002/cpa.21813">doi:10.1002/cpa.21813</a></span></li>
+        <li><span class="yr">2018</span><span class="ref"><span class="t">Recurrence and density decay for diffusion-limited annihilating systems</span>
+          <b>Cabezas, M.</b>, Rolla, L. T. &amp; Sidoravicius, V. <i>Probab. Theory Relat. Fields</i> 170(3), 587&ndash;615. <a href="https://doi.org/10.1007/s00440-017-0763-3">doi:10.1007/s00440-017-0763-3</a></span></li>
+        <li><span class="yr">2015</span><span class="ref"><span class="t">Sub-Gaussian bound for the one-dimensional Bouchaud trap model</span>
+          <b>Cabezas, M.</b> <i>Braz. J. Probab. Stat.</i> 29(1), 112&ndash;131. <a href="https://doi.org/10.1214/13-bjps231">doi:10.1214/13-bjps231</a></span></li>
+        <li><span class="yr">2015</span><span class="ref"><span class="t">Randomly trapped random walks</span>
+          Ben Arous, G., <b>Cabezas, M.</b>, Černý, J. &amp; Royfman, R. <i>Ann. Probab.</i> 43(5), 2405&ndash;2457. <a href="https://doi.org/10.1214/14-aop939">doi:10.1214/14-aop939</a> &middot; <a href="https://arxiv.org/abs/1302.7227">arXiv:1302.7227</a></span></li>
+        <li><span class="yr">2014</span><span class="ref"><span class="t">Non-equilibrium phase transitions: activated random walks at criticality</span>
+          <b>Cabezas, M.</b>, Rolla, L. &amp; Sidoravicius, V. <i>J. Stat. Phys.</i> 155(6), 1112&ndash;1125. <a href="https://doi.org/10.1007/s10955-013-0909-3">doi:10.1007/s10955-013-0909-3</a> &middot; <a href="https://arxiv.org/abs/1307.4450">arXiv:1307.4450</a></span></li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3><span class="es">Capítulos de libro</span><span class="en">Book chapters</span></h3>
+      <ol class="pubs">
+        <li><span class="yr">2021</span><span class="ref"><span class="t">Avalanches in critical activated random walks</span>
+          <b>Cabezas, M.</b> &amp; Rolla, L. <i>In and Out of Equilibrium 3</i>, Progress in Probability, vol. 77, p. 187. <a href="https://doi.org/10.1007/978-3-030-60754-8_9">doi:10.1007/978-3-030-60754-8_9</a></span></li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3><span class="es">Aceptados</span><span class="en">Accepted</span></h3>
+      <ol class="pubs">
+        <li><span class="yr">2026</span><span class="ref"><span class="t">Random skeletons in high-dimensional lattice trees</span>
+          <b>Cabezas, M.</b>, Fribergh, A., Holmes, M. &amp; Perkins, E. <i>Electron. J. Probab.</i>, <span class="es">aceptado.</span><span class="en">accepted.</span> <a href="https://arxiv.org/abs/2503.19230">arXiv:2503.19230</a></span></li>
+        <li><span class="yr">2026</span><span class="ref"><span class="t">Scaling limit for the random walk on critical lattice trees</span>
+          Ben Arous, G., <b>Cabezas, M.</b> &amp; Fribergh, A. <i>Ann. Probab.</i>, <span class="es">aceptado.</span><span class="en">accepted.</span> <a href="https://arxiv.org/abs/2503.22538">arXiv:2503.22538</a></span></li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3><span class="es">Enviados</span><span class="en">Submitted</span></h3>
+      <ol class="pubs">
+        <li><span class="yr">2026</span><span class="ref"><span class="t">Scaling limits of random walks on critical percolation clusters</span>
+          <b>Cabezas, M.</b>, Croydon, D. &amp; Fribergh, A. <a href="https://arxiv.org/abs/2612.14042">arXiv:2612.14042</a></span></li>
+        <li><span class="yr">2026</span><span class="ref"><span class="t">Range convergence and sharp one-arm asymptotics for the critical percolation cluster in high dimensions</span>
+          <b>Cabezas, M.</b>, Croydon, D., Fribergh, A. &amp; Kawamoto, N. <a href="https://arxiv.org/abs/2607.24561">arXiv:2607.24561</a></span></li>
+        <li><span class="yr">2025</span><span class="ref"><span class="t">Bi-infinite incipient infinite cluster in high dimensions</span>
+          <b>Cabezas, M.</b>, Fribergh, A., Heydenreich, M. &amp; Járai, A. <a href="https://arxiv.org/abs/2506.06559">arXiv:2506.06559</a></span></li>
+      </ol>
+    </div>
+
+    <div class="group">
+      <h3>Preprints</h3>
+      <ol class="pubs">
+        <li><span class="yr">2010</span><span class="ref"><span class="t">Bouchaud walks with variable drift</span>
+          <b>Cabezas, M.</b> <a href="https://arxiv.org/abs/1003.4978">arXiv:1003.4978</a></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap">
+    <p class="eyebrow"><span class="mark">&#9670;</span>
+      <span class="es">Trayectoria</span><span class="en">Positions</span></p>
+    <h2><span class="es">Cargos y formación</span><span class="en">Appointments and education</span></h2>
+    <div class="two">
+      <ol class="cvlist">
+        <li><span class="yr">2015&ndash;</span>
+          <div><div class="role"><span class="es">Profesor asociado</span><span class="en">Associate professor</span></div>
+            <div class="where">Pontificia Universidad Católica de Chile</div>
+            <div class="who"><span class="es">Desde septiembre de 2015</span><span class="en">Since September 2015</span></div></div></li>
+        <li><span class="yr">2014&ndash;15</span>
+          <div><div class="role"><span class="es">Postdoctorado</span><span class="en">Postdoctoral research</span></div>
+            <div class="where">Pontificia Universidad Católica de Chile</div>
+            <div class="who"><span class="es">Investigador responsable: Alejandro Ramírez</span><span class="en">Principal researcher: Alejandro Ramírez</span></div></div></li>
+        <li><span class="yr">2012&ndash;14</span>
+          <div><div class="role"><span class="es">Postdoctorado</span><span class="en">Postdoctoral research</span></div>
+            <div class="where">IMPA, Río de Janeiro, Brasil</div>
+            <div class="who"><span class="es">Investigador responsable: Vladas Sidoravicius</span><span class="en">Principal researcher: Vladas Sidoravicius</span></div></div></li>
+        <li><span class="yr">2008&ndash;12</span>
+          <div><div class="role"><span class="es">Doctorado en Matemáticas</span><span class="en">Doctorate in Mathematics</span></div>
+            <div class="where">Pontificia Universidad Católica de Chile</div>
+            <div class="who"><span class="es">Directores: Alejandro Ramírez, Gérard Ben Arous</span><span class="en">Advisors: Alejandro Ramírez, Gérard Ben Arous</span></div></div></li>
+        <li><span class="yr">2003&ndash;06</span>
+          <div><div class="role"><span class="es">Licenciatura en Matemáticas</span><span class="en">Degree in Mathematics</span></div>
+            <div class="where">Pontificia Universidad Católica de Chile</div></div></li>
+      </ol>
+
+      <div class="contact" id="contacto">
+        <dl>
+          <div>
+            <dt><span class="es">Correo</span><span class="en">Email</span></dt>
+            <dd><a href="mailto:mncabeza@mat.uc.cl">mncabeza@mat.uc.cl</a></dd>
+          </div>
+          <div>
+            <dt><span class="es">Oficina</span><span class="en">Office</span></dt>
+            <dd class="addr"><span class="es">Facultad de Matemáticas</span><span class="en">Faculty of Mathematics</span><br>
+              Pontificia Universidad Católica de Chile<br>
+              Av. Vicuña Mackenna 4860, Macul<br>
+              Santiago, <span class="es">Chile</span><span class="en">Chile</span></dd>
+          </div>
+          <div>
+            <dt><span class="es">Teléfono</span><span class="en">Phone</span></dt>
+            <dd>+56 2 2354 1013</dd>
+          </div>
+          <div>
+            <dt>arXiv</dt>
+            <dd><a href="https://arxiv.org/a/cabezas_m_1">arxiv.org/a/cabezas_m_1</a></dd>
+          </div>
+          <div>
+            <dt>CV</dt>
+            <dd><a href="cv.pdf" target="_blank" rel="noopener"><span class="es">Descargar en PDF</span><span class="en">Download as PDF</span></a></dd>
+          </div>
+          <div>
+            <dt><span class="es">Idiomas</span><span class="en">Languages</span></dt>
+            <dd><span class="es">Español, inglés, portugués</span><span class="en">Spanish, English, Portuguese</span></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Manuel Cabezas &middot; Pontificia Universidad Católica de Chile</span>
+    <span class="es">Última actualización: diciembre de 2026</span><span class="en">Last updated: December 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* language switch */
+  var root=document.documentElement, es=document.getElementById('btn-es'), en=document.getElementById('btn-en');
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.setAttribute('lang',l);
+    es.setAttribute('aria-pressed', String(l==='es')); en.setAttribute('aria-pressed', String(l==='en'));
+    try{ localStorage.setItem('mc-lang', l); }catch(e){}
+  }
+  var saved=null; try{ saved=localStorage.getItem('mc-lang'); }catch(e){}
+  if(saved==='en'||saved==='es') setLang(saved);
+  es.addEventListener('click',function(){setLang('es');});
+  en.addEventListener('click',function(){setLang('en');});
+
+  /* random walk on a critical tree */
+  var cv=document.getElementById('tree'), ctx=cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S=640, STEP=22, N=240, nodes=[], walker=0, trail=[], running=!reduce, last=0;
+  var css=getComputedStyle(document.documentElement);
+  var TRAIL=css.getPropertyValue('--walk-rgb').trim()||'27,79,214',
+      GLOW=css.getPropertyValue('--walker-rgb').trim()||'217,72,15',
+      GOLD=css.getPropertyValue('--tangerine').trim()||'#D9480F',
+      LINE=css.getPropertyValue('--canvas-line').trim()||'#AEC0EE',
+      BG=css.getPropertyValue('--canvas-bg').trim()||'#ECF1FF';
+
+  function fit(){
+    var r=cv.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.max(1,Math.round(r.width*dpr)); cv.height=cv.width;
+    ctx.setTransform(cv.width/S,0,0,cv.width/S,0,0);
+    draw();
+  }
+
+  function grow(){
+    nodes=[{x:S/2,y:S/2,p:-1,n:[]}];
+    var taken={}; taken[(S/2)+','+(S/2)]=1;
+    var dirs=[[STEP,0],[-STEP,0],[0,STEP],[0,-STEP]];
+    var guard=0;
+    while(nodes.length<N && guard++<N*40){
+      var i=Math.floor(Math.random()*nodes.length), a=nodes[i];
+      var d=dirs[Math.floor(Math.random()*4)];
+      var x=a.x+d[0], y=a.y+d[1];
+      if(x<30||x>S-30||y<30||y>S-30) continue;
+      var k=x+','+y; if(taken[k]) continue;
+      taken[k]=1;
+      nodes.push({x:x,y:y,p:i,n:[]});
+      a.n.push(nodes.length-1); nodes[nodes.length-1].n.push(i);
+    }
+    walker=0; trail=[0];
+  }
+
+  function draw(){
+    ctx.fillStyle=BG; ctx.fillRect(0,0,S,S);
+    ctx.lineWidth=1.6; ctx.lineCap='round'; ctx.strokeStyle=LINE;
+    ctx.beginPath();
+    for(var i=1;i<nodes.length;i++){
+      var a=nodes[i], b=nodes[a.p];
+      ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    }
+    ctx.stroke();
+    /* trail */
+    ctx.lineWidth=2.6;
+    for(var t=1;t<trail.length;t++){
+      var p=nodes[trail[t-1]], q=nodes[trail[t]];
+      ctx.strokeStyle='rgba('+TRAIL+','+(0.12+0.78*t/trail.length).toFixed(3)+')';
+      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+    }
+    /* leaves */
+    ctx.fillStyle='rgba('+TRAIL+',.45)';
+    for(var j=0;j<nodes.length;j++){
+      if(nodes[j].n.length===1&&j!==0){ ctx.beginPath(); ctx.arc(nodes[j].x,nodes[j].y,1.9,0,6.2832); ctx.fill(); }
+    }
+    /* walker */
+    var w=nodes[walker];
+    if(w){
+      var g=ctx.createRadialGradient(w.x,w.y,0,w.x,w.y,16);
+      g.addColorStop(0,'rgba('+GLOW+',.35)'); g.addColorStop(1,'rgba('+GLOW+',0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(w.x,w.y,16,0,6.2832); ctx.fill();
+      ctx.fillStyle=GOLD; ctx.beginPath(); ctx.arc(w.x,w.y,4,0,6.2832); ctx.fill();
+    }
+  }
+
+  function tick(ts){
+    if(running && ts-last>110){
+      last=ts;
+      var nb=nodes[walker].n;
+      walker=nb[Math.floor(Math.random()*nb.length)];
+      trail.push(walker); if(trail.length>90) trail.shift();
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var pauseBtn=document.getElementById('pause');
+  function syncPause(){
+    pauseBtn.querySelector('.es').textContent = running ? 'Pausar' : 'Reanudar';
+    pauseBtn.querySelector('.en').textContent = running ? 'Pause' : 'Resume';
+  }
+  pauseBtn.addEventListener('click',function(){ running=!running; syncPause(); });
+  document.getElementById('regrow').addEventListener('click',function(){ grow(); draw(); });
+  cv.addEventListener('click',function(){ grow(); draw(); });
+
+  grow(); fit(); syncPause();
+  window.addEventListener('resize',fit);
+  if(!reduce) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
